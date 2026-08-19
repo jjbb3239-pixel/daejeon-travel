@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daejeon Solo Trip | 2030 나홀로 대전 여행 맞춤 코스</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="혼자라서 더 자유로운 대전! 2030 혼행족을 위한 1인 맞춤 여행 코스, 빵지순례, 힐링 산책, 과학 야경 및 감성 카페 가이드." />
+  <meta property="og:title" content="Daejeon Solo Trip | 대전 1인 맞춤 여행" />
+  <meta property="og:description" content="2030 혼행족을 위한 감각적인 대전 취향별 추천 코스" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts & Tailwind CSS CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandYellow: '#FEE500', // 꿈돌이 노랑
+            brandBlue: '#0066FF',   // 첨단 도시 블루
+            brandDark: '#111827',
+            brandGray: '#F8F9FA'
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ponytail: scroll-margin-top ensures target cards aren't covered by fixed header */
+    .scroll-target {
+      scroll-margin-top: 88px;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8F9FA] text-gray-900 font-sans selection:bg-[#FEE500]">
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-gray-900 text-white px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-2 border border-gray-700 transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4">
+    <svg class="w-5 h-5 text-[#FEE500]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message" class="text-sm font-medium"></span>
+  </div>
+
+  <!-- 1. Header (상단 고정 네비게이션) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#0066FF] to-blue-400 flex items-center justify-center text-white font-outfit font-extrabold text-lg sm:text-xl shadow-md group-hover:scale-105 transition-transform">
+          D
+        </div>
+        <div class="flex flex-col">
+          <span class="font-outfit font-extrabold text-base sm:text-lg tracking-tight leading-none text-gray-900 group-hover:text-[#0066FF] transition-colors">
+            Daejeon Solo Trip
+          </span>
+          <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-0.5">
+            2030 혼행 플랫폼
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop 4가지 취향 CTA Navigation (Rendered via JS) -->
+      <nav id="header-nav" class="hidden md:flex items-center gap-1.5 bg-gray-100/80 p-1.5 rounded-full border border-gray-200/60">
+        <!-- JS Dynamic Buttons -->
+      </nav>
+
+      <!-- Mobile Quick CTA Button -->
+      <button onclick="scrollToTarget('type1')" class="md:hidden bg-[#FEE500] hover:bg-yellow-400 text-gray-900 text-xs font-bold px-3.5 py-2 rounded-full shadow-sm flex items-center gap-1">
+        ✨ 취향 찾기
+      </button>
+    </div>
+
+    <!-- Mobile Scrollable Navigation Bar -->
+    <div id="mobile-nav" class="md:hidden border-t border-gray-100 bg-white/95 px-4 py-2 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+      <!-- JS Dynamic Mobile Buttons -->
+    </div>
+  </header>
+
+  <!-- 2. Hero Section (메인 비주얼) -->
+  <section class="relative pt-24 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-200/60 bg-gray-900 text-white min-h-[520px] sm:min-h-[580px] flex flex-col justify-end p-6 sm:p-12 lg:p-16">
+      
+      <!-- Background Image & Gradient Overlay -->
+      <img 
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" 
+        alt="Daejeon Visual" 
+        class="absolute inset-0 w-full h-full object-cover opacity-40 scale-105 hover:scale-100 transition-transform duration-1000"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-900/60 to-transparent"></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-3xl">
+        
+        <!-- Top Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#FEE500] text-xs font-semibold tracking-wide mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#FEE500] animate-pulse"></span>
+          2030 SOLO TRAVEL GUIDE IN DAEJEON
+        </div>
+
+        <!-- Main Copy -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white mb-4">
+          혼자라서 더 자유로운 대전,<br />
+          <span class="bg-gradient-to-r from-[#FEE500] to-yellow-200 bg-clip-text text-transparent">
+            당신의 여행 취향은?
+          </span>
+        </h1>
+
+        <!-- Sub Copy -->
+        <p class="text-base sm:text-xl text-gray-200 font-normal leading-relaxed mb-8 max-w-2xl">
+          누구의 눈치도 보지 않는 오롯이 나만을 위한 시간.<br class="hidden sm:inline" />
+          대전의 미식·과학·자연·문화 중 당신을 설레게 할 1인 맞춤 코스를 선택해보세요.
+        </p>
+
+        <!-- 4가지 취향 퀵 서치 태그/버튼 (Rendered via JS) -->
+        <div id="hero-quick-tags" class="flex flex-wrap gap-2.5 sm:gap-3">
+          <!-- JS Dynamic Quick Tags -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Detailed Section (상세 설명 - 4개 대형 카드) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex flex-col gap-16 sm:gap-24 mb-20">
+    
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="text-[#0066FF] font-outfit font-extrabold text-sm tracking-widest uppercase mb-2 block">
+        CURATED FOR SOLO TRAVELERS
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+        나에게 딱 맞는 대전 1인 코스
+      </h2>
+      <p class="text-gray-500 text-sm sm:text-base mt-2">
+        원하는 취향 카드를 클릭하여 1인 추천 일정과 꿀팁을 확인하세요.
+      </p>
+    </div>
+
+    <!-- 4개의 대형 취향 카드 리스트 (#type1 ~ #type4 Rendered via JS) -->
+    <div id="cards-container" class="flex flex-col gap-16 sm:gap-24">
+      <!-- JS Dynamic Cards -->
+    </div>
+
+  </section>
+
+  <!-- 4. CTA Section (공유하기) -->
+  <section class="bg-gradient-to-b from-white to-gray-100 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-gray-200/80">
+    <div class="max-w-3xl mx-auto text-center">
+      
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#0066FF]/10 text-[#0066FF] mb-6">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+      </div>
+
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
+        혼행족 친구에게 대전 여행 추천하기
+      </h2>
+      <p class="text-gray-600 text-sm sm:text-base mb-10 max-w-lg mx-auto">
+        혼자 떠나도 좋고 함께 읽어도 즐거운 대전 1인 맞춤 여행지!<br />
+        소중한 친구나 소셜미디어에 지금 바로 공유해보세요.
+      </p>
+
+      <!-- 3가지 소셜 공유 버튼 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        
+        <!-- 1) 카카오톡 공유하기 -->
+        <button
+          onclick="handleKakaoShare()"
+          class="w-full bg-[#FEE500] hover:bg-yellow-400 text-gray-900 font-bold py-4 px-6 rounded-2xl shadow-md transition-all duration-200 flex items-center justify-center gap-3.5 transform hover:-translate-y-0.5"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12 3c-4.97 0-9 3.185-9 7.115 0 2.557 1.707 4.8 4.27 6.054-.188.702-.682 2.545-.78 2.94-.123.493.18.486.38.353.157-.105 2.5-1.7 3.513-2.392.535.078 1.08.12 1.617.12 4.97 0 9-3.186 9-7.115S16.97 3 12 3z"/>
+          </svg>
+          <span>카카오톡 공유</span>
+        </button>
+
+        <!-- 2) 인스타그램 공유하기 -->
+        <button
+          onclick="handleInstaShare()"
+          class="w-full bg-gradient-to-r from-purple-600 via-pink-600 to-rose-500 hover:opacity-95 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition-all duration-200 flex items-center justify-center gap-3.5 transform hover:-translate-y-0.5"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>인스타그램 공유</span>
+        </button>
+
+        <!-- 3) 링크 복사하기 -->
+        <button
+          onclick="handleCopyLink()"
+          class="w-full bg-[#0066FF] hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition-all duration-200 flex items-center justify-center gap-3.5 transform hover:-translate-y-0.5"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 005.656-5.656l-1.1 1.1" />
+          </svg>
+          <span>URL 링크 복사</span>
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Footer (하단 푸터) -->
+  <footer class="bg-gray-950 text-gray-400 py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-6 h-6 rounded-lg bg-[#0066FF] flex items-center justify-center text-white font-outfit font-extrabold text-xs">
+            D
+          </div>
+          <span class="font-outfit font-extrabold text-white text-base">Daejeon Solo Travel</span>
+        </div>
+        <p class="text-xs text-gray-500">
+          Copyright © 2026 Daejeon Solo Travel. All rights reserved.
+        </p>
+      </div>
+
+      <!-- Daejeon Official Links -->
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-400 font-medium">
+        <a 
+          href="https://www.djto.or.kr" 
+          target="_blank" 
+          rel="noreferrer"
+          class="hover:text-[#FEE500] transition-colors"
+        >
+          대전관광공사 공식 웹사이트 ↗
+        </a>
+        <a 
+          href="https://www.daejeon.go.kr/tou/index.do" 
+          target="_blank" 
+          rel="noreferrer"
+          class="hover:text-[#FEE500] transition-colors"
+        >
+          대전 문화관광 포털 ↗
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 💡 [수정 용이성] 대전 나홀로 여행(혼행) 취향 데이터 및 Vanilla JS 스크립트 -->
+  <!-- ========================================================================= -->
+  <script>
+    // 개발 경험이 없는 사람도 쉽게 텍스트, 이미지, 태그를 수정할 수 있는 데이터 배열입니다.
+    const SOLO_TRIP_TYPES = [
+      {
+        id: "type1",
+        code: "TYPE 01",
+        navTitle: "🍞 빵지순례 & 감성카페",
+        title: "성심당 빵지순례 & 소제동 힐링 카페 코스",
+        subtitle: "빵돌이·빵순이 혼행족의 미식 여행",
+        badge: "혼밥 난이도 최하",
+        mainImage: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80",
+        summary: "전국 최강 빵의 도시 대전! 줄 서서 먹는 성심당부터 한옥 개조 감성 카페가 가득한 소제동 카페거리까지, 혼자서 자유롭게 즐기는 디저트 힐링 투어.",
+        highlights: [
+          { name: "성심당 본점", desc: "튀김소보로 & 명란바게트 1인 바스켓 담기", time: "오전 10:00" },
+          { name: "소제동 철도관사촌", desc: "100년 역사의 대나무 숲 뷰 감성 카페", time: "오후 01:30" },
+          { name: "대흥동 독립서점 다다르다", desc: "나만의 책 1권과 함께 즐기는 조용한 티타임", time: "오후 03:30" }
+        ],
+        tips: [
+          "#성심당은_평일오전_방문추천",
+          "#소제동_카페거리_1인석완비",
+          "#혼빵러_맞춤코스"
+        ],
+        stats: { duration: "소요시간 약 4시간", budget: "예산 약 2.5만원" }
+      },
+      {
+        id: "type2",
+        code: "TYPE 02",
+        navTitle: "🚀 첨단 과학 & 야경 루프탑",
+        title: "엑스포 과학공원 & 한빛탑 미디어파사드",
+        subtitle: "SF 미래도시 대전의 사이버펑크 감성 야경",
+        badge: "사진스팟 만족도 100%",
+        mainImage: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80",
+        summary: "낮에는 과학도시의 상징 엑스포 과학공원과 신세계 아트앤사이언스 전망대를 구경하고, 밤에는 한빛탑 음악분수와 야경 루프탑에서 1인 칵테일 한 잔!",
+        highlights: [
+          { name: "대전 신세계 넥스페리움", desc: "카이스트 협력 첨단 미래과학 체험존", time: "오후 02:00" },
+          { name: "38층 스타벅스 엑스포타워점", desc: "대전 도심이 한눈에 들어오는 최고층 뷰", time: "오후 04:30" },
+          { name: "한빛탑 미디어파사드 & 음악분수", desc: "꿈돌이 조형물과 환상의 빛 레이저 쇼", time: "오후 07:30" }
+        ],
+        tips: [
+          "#음악분수_상영시간확인",
+          "#38층_전망대_1인창가석",
+          "#인스타그램_인생샷스팟"
+        ],
+        stats: { duration: "소요시간 약 5시간", budget: "예산 약 3만원" }
+      },
+      {
+        id: "type3",
+        code: "TYPE 03",
+        navTitle: "🌿 도심 속 힐링 & 갑천 산책",
+        title: "한밭수목원 & 갑천 자전거 힐링 라이딩",
+        subtitle: "바쁜 일상 탈출, 초록빛 자연과 리프레시",
+        badge: "조용한 힐링 1위",
+        mainImage: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+        summary: "중앙 도심에 펼쳐진 국내 최대 도심 속 수목원! 한밭수목원의 숲길을 홀로 거닐고, 타슈(대전 공공자전거)를 빌려 갑천 변을 달리는 무한 힐링 코스.",
+        highlights: [
+          { name: "한밭수목원 열대식물원", desc: "이국적인 초록 잎사귀 속 싱그러운 산책", time: "오전 11:00" },
+          { name: "대전 공공자전거 '타슈' 라이딩", desc: "갑천 수변 공원을 달리는 바람과 햇살", time: "오후 02:00" },
+          { name: "유성 온천 족욕체험장", desc: "여행의 피로를 풀어주는 무료 야외 족욕", time: "오후 04:30" }
+        ],
+        tips: [
+          "#타슈자전거_1시간무료",
+          "#수목원_입장료무료",
+          "#혼자걷기좋은길"
+        ],
+        stats: { duration: "소요시간 약 4.5시간", budget: "예산 약 1만원" }
+      },
+      {
+        id: "type4",
+        code: "TYPE 04",
+        navTitle: "🎨 소제동 감성 문화 & 팝업",
+        title: "대전 헤리티지 문화재 탐방 & 독립예술",
+        subtitle: "옛 정취와 젊은 예술가들의 콜라보 팝업스토어",
+        badge: "취향존중 힙스테이션",
+        mainImage: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80",
+        summary: "대전역 뒤편 1920년대 근대문화유산 골목과 신진 아티스트들의 팝업 전시, 빈티지 숍들을 만나는 에디토리얼 감성 가득한 문화 탐방길.",
+        highlights: [
+          { name: "대전 근현대사 전시관", desc: "옛 충남도청사의 고풍스러운 근대 건축물 탐방", time: "오후 01:00" },
+          { name: "선화동 예술촌 팝업 스토어", desc: "대전 로컬 아티스트의 굿즈 & 라이프스타일 팝업", time: "오후 03:00" },
+          { name: "중앙시장 1인 실비김치 국밥", desc: "대전 매운맛의 자존심! 1인 혼밥 맛집 체험", time: "오후 06:00" }
+        ],
+        tips: [
+          "#레트로_필름카메라_필수",
+          "#1인혼밥_완벽지원",
+          "#로컬_아티스트_굿즈"
+        ],
+        stats: { duration: "소요시간 약 5시간", budget: "예산 약 2만원" }
+      }
+    ];
+
+    // 스무스 스크롤 이동 함수
+    function scrollToTarget(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 토스트 알림 메시지 띄우기
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }, 3000);
+    }
+
+    // 소셜 공유 핸들러
+    function handleCopyLink() {
+      navigator.clipboard.writeText(window.location.href);
+      showToast("🔗 랜딩페이지 URL이 클립보드에 복사되었습니다!");
+    }
+
+    function handleKakaoShare() {
+      showToast("💬 카카오톡 공유 링크가 준비되었습니다.");
+    }
+
+    function handleInstaShare() {
+      showToast("📸 인스타그램 스토리로 대전 혼행 코스를 공유해보세요!");
+    }
+
+    // 동적 DOM 렌더링
+    document.addEventListener('DOMContentLoaded', () => {
+      const headerNav = document.getElementById('header-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+      const heroQuickTags = document.getElementById('hero-quick-tags');
+      const cardsContainer = document.getElementById('cards-container');
+
+      // 1) Header & Hero 버튼 렌더링
+      SOLO_TRIP_TYPES.forEach((type, index) => {
+        // Desktop Nav Button
+        const desktopBtn = document.createElement('button');
+        desktopBtn.onclick = () => scrollToTarget(type.id);
+        desktopBtn.className = `px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 ${
+          index === 0 ? 'bg-[#0066FF] text-white shadow-md' : 'text-gray-600 hover:text-gray-900 hover:bg-white/60'
+        }`;
+        desktopBtn.textContent = type.navTitle;
+        headerNav.appendChild(desktopBtn);
+
+        // Mobile Nav Button
+        const mobileBtn = document.createElement('button');
+        mobileBtn.onclick = () => scrollToTarget(type.id);
+        mobileBtn.className = "whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-[#0066FF] hover:text-white transition-colors";
+        mobileBtn.textContent = type.navTitle;
+        mobileNav.appendChild(mobileBtn);
+
+        // Hero Quick Search Button
+        const heroBtn = document.createElement('button');
+        heroBtn.onclick = () => scrollToTarget(type.id);
+        heroBtn.className = "px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-[#FEE500] hover:text-gray-900 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold transition-all duration-300 transform hover:-translate-y-1 shadow-lg";
+        heroBtn.textContent = type.navTitle;
+        heroQuickTags.appendChild(heroBtn);
+      });
+
+      // 2) Detailed Section 대형 카드 (#type1 ~ #type4) 렌더링
+      SOLO_TRIP_TYPES.forEach(item => {
+        const card = document.createElement('div');
+        card.id = item.id;
+        card.className = "scroll-target bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 hover:shadow-2xl transition-shadow duration-300";
+        
+        card.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+            <!-- Left Visual Image -->
+            <div class="lg:col-span-6 relative min-h-[320px] sm:min-h-[420px] overflow-hidden group">
+              <img src="${item.mainImage}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-transparent to-transparent lg:hidden"></div>
+              <div class="absolute top-6 left-6 bg-gray-900/90 backdrop-blur-md text-white font-outfit font-extrabold text-xs px-3.5 py-1.5 rounded-full border border-white/20">
+                ${item.code}
+              </div>
+              <div class="absolute bottom-6 left-6 right-6 lg:hidden text-white">
+                <span class="inline-block bg-[#FEE500] text-gray-900 text-xs font-bold px-2.5 py-1 rounded-md mb-2">
+                  ${item.badge}
+                </span>
+                <h3 class="text-xl font-bold">${item.title}</h3>
+              </div>
+            </div>
+
+            <!-- Right Editorial Content -->
+            <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-white">
+              <div>
+                <div class="hidden lg:flex items-center gap-3 mb-3">
+                  <span class="bg-[#FEE500] text-gray-900 text-xs font-extrabold px-3 py-1 rounded-full">
+                    ${item.badge}
+                  </span>
+                  <span class="text-xs font-semibold text-gray-400">${item.subtitle}</span>
+                </div>
+                
+                <h3 class="hidden lg:block text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight leading-snug mb-4">
+                  ${item.title}
+                </h3>
+                
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                  ${item.summary}
+                </p>
+
+                <!-- Timeline -->
+                <div class="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-100 mb-6">
+                  <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                    📍 추천 1인 일정 타임라인
+                  </h4>
+                  <div class="space-y-3">
+                    ${item.highlights.map(spot => `
+                      <div class="flex items-start gap-3 text-xs sm:text-sm">
+                        <span class="bg-white text-[#0066FF] font-bold px-2 py-0.5 rounded border border-gray-200 shrink-0">
+                          ${spot.time}
+                        </span>
+                        <div>
+                          <span class="font-bold text-gray-900 mr-2">${spot.name}</span>
+                          <span class="text-gray-500">${spot.desc}</span>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Solo Tips -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                  ${item.tips.map(tip => `
+                    <span class="bg-blue-50 text-[#0066FF] text-xs font-semibold px-3 py-1.5 rounded-lg border border-blue-100/60">
+                      ${tip}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Footer info -->
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                <div class="flex items-center gap-4">
+                  <span class="font-medium">🕒 ${item.stats.duration}</span>
+                  <span class="hidden sm:inline-block text-gray-300">•</span>
+                  <span class="hidden sm:inline-block font-medium">${item.stats.budget}</span>
+                </div>
+                <button onclick="handleCopyLink()" class="text-[#0066FF] font-bold hover:underline">
+                  코스 공유하기 →
+                </button>
+              </div>
+
+            </div>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+      });
+
+    });
+  </script>
+
+</body>
+</html>
